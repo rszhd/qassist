@@ -1,0 +1,57 @@
+---
+import { DOCS, GITHUB } from "@/lib/links";
+
+const FACTS: [string, string][] = [
+  ["Open source", "Licensed under AGPL-3.0-only. The entire platform lives in a single repository."],
+  ["No gating", "The self-hosted edition includes the same core capabilities as the hosted service. No limits on features, users or test runs."],
+  ["Your AI key", "Bring your own OpenAI API key. AI usage is billed directly by your provider."],
+  ["Your data", "Reports, screenshots, recordings and metadata stay on your infrastructure."],
+  ["Production", "Every run launches an isolated agent in a real Chromium browser, keeping executions independent and repeatable."],
+];
+---
+
+<section class="section" id="host">
+  <div class="wrap">
+    <div class="host">
+      <div>
+        <p class="kicker">Self-hosted</p>
+        <h2>Run QAssist locally or on your own server, with everything under your control.</h2>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={DOCS}>Quickstart</a>
+          <a class="btn" href={GITHUB}>Source on GitHub</a>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="term-body">
+          <div data-type>
+            <span class="pr">$</span> <span class="cmd">curl -O .../docker-compose.release.yml</span>
+          </div>
+          <div data-type>
+            <span class="pr">$</span> <span class="cmd">docker compose up</span>
+          </div>
+          <div class="out">pulling ghcr.io/rszhd/qassist:latest</div>
+          <div class="out">db ready</div>
+          <div class="out">app listening on :8080</div>
+          <div class="ok">→ http://localhost:8080</div>
+        </div>
+      </div>
+    </div>
+
+    <dl class="facts">
+      {FACTS.map(([term, def]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{def}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { initTerminal } from "@/lib/effects/terminal";
+
+  const term = document.querySelector<HTMLElement>(".term");
+  if (term) initTerminal(term);
+</script>

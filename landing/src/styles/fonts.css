@@ -1,0 +1,55 @@
+/* Geist and Geist Mono (SIL OFL 1.1, github.com/vercel/geist-font), subset to
+   latin plus the punctuation and box characters the page actually sets.
+   Nothing above 600: the page has no use for a heavier face, and not shipping
+   one is what stops a browser synthesising a fake bold if a rule ever asks for
+   700.
+
+   Its own file rather than the top of globals.css because it is the one part
+   of the stylesheet that is about files on disk rather than about the design —
+   this is what `app/fonts.ts` was, minus the framework that hashed the family
+   names.
+
+   `font-display: swap` and no preload, both deliberate: the faces are subset to
+   a few KB each and the page reads correctly in the fallback stack, so a
+   preload would only move bytes ahead of the stylesheet that decides whether
+   they are wanted. */
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geistmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geistmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

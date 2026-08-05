@@ -1,0 +1,34 @@
+---
+import Mark from "@/components/Mark.astro";
+import { APP, DEMO, DOCS, GITHUB } from "@/lib/links";
+
+const LINKS = [
+  [DOCS, "Docs"],
+  [GITHUB, "GitHub"],
+  [DEMO, "Demo"],
+] as const;
+---
+
+<nav class="nav">
+  <div class="wrap">
+    <Mark word={false} />
+    <div class="nav-links">
+      {LINKS.map(([href, label]) => <a href={href}>{label}</a>)}
+    </div>
+    <div class="nav-cta">
+      <a class="btn" href={APP}>Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  /* The nav's hairline appears once the page has moved. */
+  const nav = document.querySelector<HTMLElement>("nav.nav");
+  if (nav) {
+    const onScroll = () => {
+      nav.dataset.scrolled = String(scrollY > 8);
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>

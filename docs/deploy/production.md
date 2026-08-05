@@ -8,8 +8,9 @@ the other stacks: [`DEPLOY.md`](../../DEPLOY.md).
 **1. DNS.** An `A` record for `app.qassist.run` → the box's public IP. Add the
 `staging.qassist.run`, `demo.qassist.run` and `preview.qassist.run` records in
 the same sitting even if those stacks come later — they cost nothing now and
-save a second trip to the panel. The apex is not one of them: it points wherever
-the landing page is hosted, which is not here.
+save a second trip to the panel. The apex and `www` are the landing site's, not
+production's, and they point here too since US-072:
+[`landing-site.md`](landing-site.md).
 
 While in the DNS panel, add Resend's **SPF and DKIM** records. Those go on the
 **apex** `qassist.run` whichever subdomain the app runs on, because mail sends

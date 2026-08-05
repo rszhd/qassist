@@ -77,6 +77,14 @@ keep it that way when adding features.
   Stack and runbook: `docs/deploy/docs-site.md`. Check a change with
   `cd manual && npm run build`, which fails on a dead internal link;
   `scripts/check-doc-links.mjs` is a different check and both run.
+- `landing/` — **the landing page** at `qassist.run`, an Astro site published
+  off `dev` by the same builder-loop shape as `manual/` (US-072). It moved here
+  from a second repo on Vercel; `docs/repo-model.md` says why. It ships **6.8 KB
+  of gzipped JS** where the Next.js version shipped 197 KB, so the rule is: if a
+  change to this directory needs a UI framework, it does not belong on the page.
+  Its `src/styles/globals.css` is the page's own design system and is **not**
+  `docs/design-system.md`, which governs the app. Check a change with
+  `cd landing && npm run build`; deployment is `docs/deploy/landing-site.md`.
 - `docs/api.md` — the HTTP surface. A new endpoint is documented **here**, not
   in `README.md`; the README keeps only the four calls that get a first run out
   of the box and links here for the rest. What a *user* does with those

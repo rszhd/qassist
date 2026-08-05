@@ -1,0 +1,181 @@
+---
+import Surface from "@/components/Surface.astro";
+import { DEMO, GITHUB } from "@/lib/links";
+---
+
+<header class="hero" id="top">
+  {/* The floor. The seed is a measured pick, not a number someone liked —
+      see the note at the top of lib/effects/traces.ts before changing it.
+
+      The band is the part of this box that is floor rather than canvas: the
+      demo below is opaque and the two gutters beside it are already faded
+      out by the horizontal mask, so everything past 46% of the hero was
+      being drawn where it could not be seen. */}
+  <Surface seed={124925} band={0.46} />
+  <div class="wrap">
+    <h1>
+      Use AI to test your website like a real user
+      <span class="quiet">—and watch it live.</span>
+    </h1>
+
+    {/* The one thing the headline can't carry: that the instruction is an
+        outcome rather than a script, and that nothing has to be rewritten
+        when the app moves under it. */}
+    <p class="hero-lede">
+      Describe the outcome you want — the agent figures out how to get there. Even if your app changes, it adapts in
+      real time to keep your tests running.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href={DEMO}>Try the demo</a>
+      <a class="btn btn-lg" href={GITHUB}>Run it yourself</a>
+    </div>
+    {/* The run's own progress bar. The first beat belongs to whichever mode
+        is running — the script rewrites it — because "describe the goal" is
+        wrong for a run that was handed a release checklist. */}
+    <ol class="flow" id="how">
+      <li>Describe the goal</li>
+      <li>Watch it run</li>
+      <li>Read the verdict</li>
+    </ol>
+
+    <div class="demo" data-phase="idle" data-typing="none">
+      <div class="card composer">
+        <div class="card-head">
+          New test
+          <button class="replay" type="button">replay</button>
+        </div>
+        <div class="card-body">
+          {/* Named, because the stacked layout unwraps it: the value is
+              self-evidently a URL, so the label above it goes. */}
+          <div class="field field-url">
+            <label>URL</label>
+            <div class="input url">
+              <span id="typeUrl"></span>
+              <span class="caret" data-for="url"></span>
+            </div>
+          </div>
+          {/* The brief. Its label, and everything in it, belongs to whichever
+              mode is running — a goal, a workflow or an attached document —
+              so the run writes both. */}
+          <div class="field">
+            <label id="briefLabel">Goal</label>
+            <div class="input brief" id="typeBrief" data-kind="goal"></div>
+          </div>
+          <button class="btn btn-primary run-btn" type="button">
+            <span class="spin"></span>
+            <span id="runLabel">Run test</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <span class="live"><span class="dot"></span> Live</span>
+          <span class="stage-url">about:blank</span>
+        </div>
+        <div class="stage-load"></div>
+
+        {/* `data-hit` marks what the scripted pointer is allowed to aim at. */}
+        <div class="viewport" aria-hidden="true">
+          <div class="wf wf-top">
+            <span class="bar hi" style="width: 64px"></span>
+            <span style="flex: 1"></span>
+            <span class="bar" style="width: 44px"></span>
+            <span class="bar" style="width: 28px"></span>
+          </div>
+
+          {/* Four wireframe shapes, not four pages of one imagined app: all
+              three runs route through the same form, list, cards and panel,
+              and the feed line under the stage says what each one is. */}
+          <div class="scenes">
+            <div class="scene on" data-scene="form">
+              <div class="wf-cols">
+                <div class="wf wf-pane">
+                  <span class="bar hi w40"></span>
+                  <div class="wf-input" data-hit></div>
+                  <div class="wf-input focused" data-hit></div>
+                  <div class="wf-btn" data-hit></div>
+                </div>
+                <div class="wf wf-pane">
+                  <span class="bar hi w60"></span>
+                  <span class="bar w80"></span>
+                  <span class="bar w40"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene" data-scene="cards">
+              <div class="scene-row">
+                <div class="wf-card">
+                  <span class="bar hi w60"></span>
+                  <span class="bar w40"></span>
+                  <span class="bar w80"></span>
+                </div>
+                <div class="wf-card picked" data-hit>
+                  <span class="bar hi w60"></span>
+                  <span class="bar w40"></span>
+                  <span class="bar w80"></span>
+                </div>
+                <div class="wf-card">
+                  <span class="bar hi w60"></span>
+                  <span class="bar w40"></span>
+                  <span class="bar w80"></span>
+                </div>
+              </div>
+              <div class="wf-btn" data-hit></div>
+            </div>
+
+            {/* An inbox, a members table, a cart: three rows and a state on
+                each, which is the shape of every list a test has to read. */}
+            <div class="scene" data-scene="list">
+              <div class="wf wf-list">
+                <div class="wf-row picked" data-hit>
+                  <span class="wf-dot"></span>
+                  <span class="bar hi" style="width: 132px"></span>
+                  <span style="flex: 1"></span>
+                  <span class="bar" style="width: 44px"></span>
+                </div>
+                <div class="wf-row" data-hit>
+                  <span class="wf-dot"></span>
+                  <span class="bar" style="width: 96px"></span>
+                  <span style="flex: 1"></span>
+                  <span class="bar" style="width: 32px"></span>
+                </div>
+                <div class="wf-row" data-hit>
+                  <span class="wf-dot"></span>
+                  <span class="bar" style="width: 116px"></span>
+                  <span style="flex: 1"></span>
+                  <span class="bar" style="width: 32px"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene" data-scene="panel">
+              <div class="wf wf-pane">
+                <span class="bar hi w40"></span>
+                <span class="bar w80"></span>
+                <span class="bar w60"></span>
+                <span class="bar w25"></span>
+                <div class="wf-btn sm" data-hit></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cursor"></div>
+        </div>
+
+        <div class="feed">
+          <span class="feed-wait">Waiting for the first step…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initDemo } from "@/lib/effects/demo";
+
+  const hero = document.querySelector<HTMLElement>("header.hero");
+  if (hero) initDemo(hero);
+</script>

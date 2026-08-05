@@ -1,0 +1,94 @@
+---
+/* A fortnight of runs per row, newest on the right: `.` passed, `b` failed,
+   `n` hadn't run yet. The tooltip reads a tick's verdict off its class and its
+   age off its distance from that right-hand end, so the strip is the whole
+   data model. */
+type Row = {
+  name: string;
+  tag: string;
+  cadence: string;
+  /* hours between runs — what turns a tick's index into "3 d ago" */
+  step: number;
+  history: string;
+  next: string;
+  fail?: string;
+};
+
+const ROWS: Row[] = [
+  {
+    name: "Signup + onboarding",
+    tag: "suite",
+    cadence: "every hour",
+    step: 1,
+    history: "..............",
+    next: "in 12 min",
+  },
+  {
+    name: "Discount code applies",
+    tag: "test",
+    cadence: "every 6 h",
+    step: 6,
+    history: ".............b",
+    next: "in 3 h",
+    fail: "Expected −30.00 for 25% — the code took 20%",
+  },
+  {
+    name: "Password reset",
+    tag: "test",
+    cadence: "daily 02:00",
+    step: 24,
+    history: "...b..........",
+    next: "in 11 h",
+    fail: "The emailed link 404'd — the token had already expired",
+  },
+  {
+    name: "Acme production",
+    tag: "project",
+    cadence: "weekly Mon",
+    step: 168,
+    history: "nnnnn.........",
+    next: "in 4 d",
+  },
+];
+---
+
+<section class="section" id="monitor">
+  <div class="wrap">
+    <p class="kicker">Monitoring</p>
+    <h2>Run critical tests continuously and catch failures before your users do.</h2>
+
+    <div class="mon-wrap">
+      <div class="mon">
+        <div class="mon-head">
+          Schedules<span class="meta">4 active · next fire in 12 min</span>
+        </div>
+
+        <ul>
+          {ROWS.map((row) => (
+            <li class="mon-row" data-step={row.step} data-fail={row.fail}>
+              <span class="target">
+                <span class="name">{row.name}</span>
+                <span class="tag">{row.tag}</span>
+              </span>
+              <span class="cad">{row.cadence}</span>
+              <span class="hist" aria-hidden="true">
+                {[...row.history].map((tick) => <i class={tick === "." ? undefined : tick}></i>)}
+              </span>
+              <span class="next">{row.next}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mon-tip" aria-hidden="true"></div>
+      <div class="cursor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMonitor } from "@/lib/effects/monitor";
+
+  const wrap = document.querySelector<HTMLElement>(".mon-wrap");
+  if (wrap) initMonitor(wrap);
+</script>

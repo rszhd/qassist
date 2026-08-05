@@ -34,9 +34,11 @@ The dashboard is <https://chrome.google.com/webstore/devconsole>.
   (`frontend/public/extension-privacy.html`, shipped with the frontend build).
   It must be reachable before submitting — the dashboard checks the URL.
 
-**Why the app host and not the apex.** `qassist.run` is the landing page and
-is hosted elsewhere (`docs/deploy/production.md` → DNS), so a copy of the
-policy there would be a second file on a second host. This page describes
+**Why the app host and not the apex.** `qassist.run` is the landing page
+(`docs/deploy/landing-site.md`), so a copy of the policy there would be a second
+file published by a second stack on a different cadence — US-072 moved that
+stack onto this box, which changes where it is built and not that it is separate
+from the app. This page describes
 exactly which permissions `extension/` declares, and it ships in the same
 commit as the `manifest.json` it describes — a permission change and the
 sentence explaining it move together. That is worth more than a prettier

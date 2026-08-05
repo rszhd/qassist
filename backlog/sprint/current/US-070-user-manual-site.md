@@ -5,9 +5,11 @@ there is one link to send someone — and, as the maintainer, so that fixing a
 typo in it costs a push rather than a promotion through `dev → staging → main`
 and an image rebuild.
 
-- **Status:** 🔨 **Live** 2026-08-05 at `docs.qassist.run`, 9/11 — one closes on
-  the first incremental page edit, one is a line in the marketing repo, which is
-  not this repo. See [Results](#results).
+- **Status:** 🔨 **Live** 2026-08-05 at `docs.qassist.run`, 10/11 — the one left
+  closes on the first incremental page edit. The marketing link closed the same
+  day via [US-072](US-072-landing-page-astro-and-self-hosted.md), which brought
+  the landing page into this repo, so it stopped being a line in another repo.
+  See [Results](#results).
 - **Priority:** P2 (current sprint)
 - **Estimate:** ~1 h repo-side, plus one stand-up on the box
 - **Depends on:** [US-007](done/US-007-https-reverse-proxy.md) (Traefik,
@@ -32,6 +34,13 @@ the wrong home for it and the reason it keeps growing.
 The marketing site is not the answer either: `qassist.run` is a separate Next.js
 repo, so a manual written there drifts from the code it describes, and every
 change to it is a second commit in a second place.
+
+*(Half of that premise expired on 2026-08-05:
+[US-072](US-072-landing-page-astro-and-self-hosted.md) moved the landing page
+into this repo as `landing/`, so a page written there is no longer a second
+commit in a second place. The conclusion did not change — a marketing page and a
+manual are different sites for different readers, which is the split
+`docs/deploy/docs-site.md` states.)*
 
 ## Rejected: ship the manual inside the app image
 
@@ -156,8 +165,13 @@ carrying `DOCS_HOST`.
 - [x] `docs/` gains no user-facing page and `manual/` gains no contributor page
 - [x] `node scripts/check-doc-links.mjs` passes over the new tree, and every
       internal manual link resolves in the built site
-- [ ] The app and the marketing site both link to the manual, and the manual
-      links back to the app — **app half done**, marketing is a second repo
+- [x] The app and the marketing site both link to the manual, and the manual
+      links back to the app — closed 2026-08-05 by
+      [US-072](US-072-landing-page-astro-and-self-hosted.md), which moved the
+      landing page into this repo and pointed `landing/src/lib/links.ts`'s
+      `DOCS` at `docs.qassist.run`. It had pointed at
+      `github.com/rszhd/qassist/blob/main/docs/quickstart.md` — a contributor
+      file, from a page written for users
 - [x] `DEPLOY.md` carries the docs stack in its table, and a
       `docs/deploy/docs-site.md` runbook says how to publish by hand when the
       cron is not enough

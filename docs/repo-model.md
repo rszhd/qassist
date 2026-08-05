@@ -62,9 +62,9 @@ row-level `user_id` on every table (`tests`, `suites`, `projects`, `runs`,
 separated, not how containers are. A Chromium container per customer is also
 the expensive way to buy isolation a self-hoster can already have for free.
 
-The consequence for the private repo: its job is billing, plans and the
-marketing site, and it pushes **entitlements** into an instance it deploys but
-does not fork. Note that no such API exists yet — every route is tenant-scoped
+The consequence for the private repo: its job is billing and plans, and it
+pushes **entitlements** into an instance it deploys but does not fork. Note that
+no such API exists yet — every route is tenant-scoped
 through `currentUserId()`, and `MAX_CONCURRENT_PER_USER` is one global env var,
 so today there is no way to say "this user gets 4 concurrent runs". Per rules 1
 and 2 the cloud may not reach into the database to do it either. An additive
@@ -79,6 +79,15 @@ Before building anything, ask: **"would a self-hoster want this?"**
   product and prevents scope-smuggling into the private side).
 - Only meaningful with our infrastructure or our billing → private repo
   (or env-gated here, while the private repo doesn't exist).
+
+The **landing page is in this repo** (`landing/`, US-072, 2026-08-05) and is the
+worked example of "ambiguous → this repo". It had been a second repo on Vercel
+on the reasoning that marketing is the private side's, which the rule above does
+not actually say: the page describes the AGPL product, links to the manual and
+the source, and a fork serving its own copy is a supported thing to do. Keeping
+it out bought a second repo to keep in step and the one hostname built by
+someone else's CI. Billing UI is the part that is genuinely the private side's,
+and none of it is on this page.
 
 ## Before flipping this repo public
 

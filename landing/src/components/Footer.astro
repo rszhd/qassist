@@ -1,0 +1,17 @@
+---
+import Mark from "@/components/Mark.astro";
+import { APP, DEMO, DOCS, GITHUB } from "@/lib/links";
+---
+
+<footer>
+  <div class="wrap">
+    <Mark />
+    <div class="footer-links">
+      <a href={DOCS}>Docs</a>
+      <a href={GITHUB}>GitHub</a>
+      <a href={DEMO}>Demo</a>
+      <a href={APP}>Sign in</a>
+    </div>
+    <span>AGPL-3.0</span>
+  </div>
+</footer>

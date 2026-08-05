@@ -1,0 +1,49 @@
+---
+import Surface from "@/components/Surface.astro";
+import { APP, DEMO, DOCS, GITHUB } from "@/lib/links";
+
+/* Three ways in, side by side, because the choice between them is the last
+   thing the page has to say. Each path carries its own links at the foot so
+   the tiles stay level whatever the copy above them runs to. The three are
+   written out for the same reason the capability tiles are: the links are
+   markup, and frontmatter cannot hold markup. */
+---
+
+<section class="section cta" id="close">
+  {/* The hero's floor returning, laid out the other way up. Its own seed, so
+      the two ends of the page are the same construction and not the same
+      picture. */}
+  <Surface seed={5150429} flip />
+  <div class="wrap">
+    <p class="kicker">Get started</p>
+    <h2>Choose how you want to run QAssist.</h2>
+
+    <div class="paths">
+      <div class="path">
+        <h3>Cloud</h3>
+        <p>Start using QAssist on the fully managed service. Nothing to install and no infrastructure to keep running.</p>
+        <div class="path-go">
+          <a class="btn btn-primary" href={APP}>Launch cloud</a>
+          <a class="btn" href={DEMO}>Try the demo</a>
+        </div>
+      </div>
+
+      <div class="path">
+        <h3>Self-host</h3>
+        <p>Bring the stack up on your own infrastructure with Docker. One image, one compose file, a few minutes.</p>
+        <div class="path-go">
+          <a class="btn" href={DOCS}>Quickstart</a>
+          <a class="btn" href={GITHUB}>GitHub</a>
+        </div>
+      </div>
+
+      <div class="path">
+        <h3>Community</h3>
+        <p>Found a bug? Want a feature, or want to build one? Issues, questions and pull requests are always welcome.</p>
+        <div class="path-go">
+          <a class="btn" href={`${GITHUB}/issues`}>Open an issue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

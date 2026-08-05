@@ -1,0 +1,25 @@
+{
+  "name": "qassist-landing",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "python3 scripts/check.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rszhd/qassist-landing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rszhd/qassist-landing/issues"
+  },
+  "homepage": "https://github.com/rszhd/qassist-landing#readme",
+  "dependencies": {
+    "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

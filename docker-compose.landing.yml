@@ -1,0 +1,124 @@
+# The landing page at qassist.run (US-072). Its own compose project, and the
+# whole stack — there is no base file under it:
+#
+#   docker compose -p qassist-landing -f docker-compose.landing.yml \
+#     --env-file .env.landing up -d
+#
+# This is docker-compose.docs.yml with two hostnames instead of one. The shape
+# is the same on purpose: a static site built off `dev` and published by writing
+# files into a volume, so a copy fix costs a push rather than
+# dev -> staging -> main and an image rebuild. Marketing copy is prose, and
+# docs/deploy/docs-site.md already argued that prose does not need the gate that
+# exists for code.
+#
+# Nothing is configured on the host: no cron, no script in a home directory, no
+# nginx.conf, and no change to docker-compose.proxy.yml — which already states
+# the contract a new stack meets by joining qassist-edge and carrying router
+# labels. Requires that proxy to be up. Runbook: docs/deploy/landing-site.md.
+
+services:
+  # Stock nginx, no config file mounted. That is bought by Astro's
+  # `build.format: "file"` (landing/astro.config.mjs): emitted paths carry
+  # `.html`, so the default server block serves every page with no `try_files`
+  # rule — the same trade the docs site makes with VitePress's `cleanUrls`.
+  web:
+    image: nginx:alpine
+    volumes:
+      - dist:/usr/share/nginx/html:ro
+    networks:
+      - edge
+    healthcheck:
+      # busybox wget — the nginx image carries no curl.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost/index.html || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # List form for the same reason docker-compose.prod.yml uses it: compose
+    # interpolates label values but not label keys, so ${COMPOSE_PROJECT_NAME}
+    # in a map key would come out literal.
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=qassist-edge
+      # Both hostnames on one router, and one certificate covering both, because
+      # `www` is not a second site — it is the same bytes under a name people
+      # still type. The redirect below is what keeps it from *being* a second
+      # site with its own indexable copy of every page.
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.rule=Host(`${LANDING_HOST:?set LANDING_HOST}`) || Host(`${LANDING_WWW_HOST:?set LANDING_WWW_HOST}`)
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.entrypoints=websecure
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.tls.certresolver=le
+      # Order is the chain's order and all three matter. www first, so a request
+      # for the wrong hostname is answered with a redirect before anything else
+      # spends work on it; robots next, so it stamps the header on whatever comes
+      # back — including the error page the third one substitutes.
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME}.middlewares=${COMPOSE_PROJECT_NAME}-www@docker,${COMPOSE_PROJECT_NAME}-robots@docker,${COMPOSE_PROJECT_NAME}-404@docker
+      - traefik.http.services.${COMPOSE_PROJECT_NAME}.loadbalancer.server.port=80
+      # `www.` off the front of the host and nothing else touched, so the path
+      # and query survive. 301 rather than 302: this is the canonical form for
+      # good, and a temporary redirect leaves both spellings in an index.
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-www.redirectregex.regex=^https?://www\.(.*)
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-www.redirectregex.replacement=https://$${1}
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-www.redirectregex.permanent=true
+      # The front page exists to be found, so "all" — unlike staging. Still a
+      # value rather than a constant: a fork serving its own copy sets
+      # "noindex, nofollow".
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-robots.headers.customresponseheaders.X-Robots-Tag=${ROBOTS_TAG:-all}
+      # A URL typed without `.html` is a 404, and stock nginx answers those with
+      # its own page — so the styled 404 Astro builds, the one carrying the nav
+      # and a way back, would never be served. Fixed at the proxy rather than
+      # with an `nginx.conf`, which is the thing this stack exists without:
+      # Traefik re-fetches the body from the same service and keeps the 404
+      # status. The proxy needs no change either — it reads these off the
+      # container like every other label.
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-404.errors.status=404
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-404.errors.service=${COMPOSE_PROJECT_NAME}@docker
+      - traefik.http.middlewares.${COMPOSE_PROJECT_NAME}-404.errors.query=/404.html
+    restart: unless-stopped
+
+  # Long-lived rather than a cron: the clone and node_modules are what make a
+  # publish seconds instead of a cold npm install, and they live in the `src`
+  # volume no other stack reads. (staging's runbook bans `git pull` in a cron
+  # because ~/qassist is SHARED — moving it changes what demo and the proxy get
+  # on their next `up -d`. That rule is about the shared checkout, not about
+  # automation.)
+  builder:
+    image: node:22-alpine
+    environment:
+      LANDING_REPO: ${LANDING_REPO:-https://github.com/rszhd/qassist.git}
+      LANDING_BRANCH: ${LANDING_BRANCH:-dev}
+      LANDING_POLL_SECONDS: ${LANDING_POLL_SECONDS:-120}
+      LANDING_SRC_DIR: /src
+      LANDING_OUT_DIR: /dist
+    volumes:
+      - src:/src
+      - dist:/dist
+    # The loop lives here; its *body* is landing/publish.sh in the repo, so
+    # improving what a publish does is a commit rather than a compose edit and
+    # takes effect on the next poll with nothing recreated. The clone has to
+    # happen before the script exists, which is the one thing that cannot.
+    command:
+      - sh
+      - -euc
+      - |
+        apk add --no-cache git rsync >/dev/null
+        if [ ! -d "$$LANDING_SRC_DIR/.git" ]; then
+          git clone --depth 1 --branch "$$LANDING_BRANCH" "$$LANDING_REPO" "$$LANDING_SRC_DIR"
+        fi
+        while :; do
+          sh "$$LANDING_SRC_DIR/landing/publish.sh" || echo "publish failed; retrying next poll"
+          sleep "$$LANDING_POLL_SECONDS"
+        done
+    restart: unless-stopped
+
+volumes:
+  # The clone, node_modules and the publish stamp. Rebuilding this volume costs
+  # one cold npm install and nothing else.
+  src:
+  # The built site. This is the published artifact: `web` reads it read-only and
+  # nothing but the builder writes it.
+  dist:
+
+networks:
+  edge:
+    external: true
+    name: qassist-edge

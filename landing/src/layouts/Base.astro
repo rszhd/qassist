@@ -1,0 +1,26 @@
+---
+import "@/styles/fonts.css";
+import "@/styles/globals.css";
+
+type Props = { title: string; description: string };
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* The page has one ground and it is black. Telling the browser so up front
+        is what keeps the address bar and the overscroll gutter from arriving
+        white on the way in. */}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,67 @@
+---
+/* The artifact line under each tile is one line of the real thing — a call, a
+   filename, a log line — set in mono on a hairline, so the set reads as a
+   panel of evidence rather than as six loose paragraphs.
+
+   The six are written out rather than mapped from an array, because the
+   artifact line is markup and Astro frontmatter is TypeScript: there is no
+   holding a `<span class="ok">` in a `const`. Written out, the tiles are also
+   in reading order on the page and nowhere else. */
+---
+
+<section class="section" id="does">
+  <div class="wrap">
+    <p class="kicker">Capabilities</p>
+    <h2>Everything you need to turn manual checks into repeatable browser tests.</h2>
+
+    <div class="grid">
+      <div class="cell">
+        <h3>Write tests in plain English</h3>
+        <p>Tell QAssist what a user should do. No selectors, coordinates, or complicated setup.</p>
+        <p class="art">
+          <s>page.click("#btn-submit-v2")</s><span class="ar">→</span>"Click the Submit button."
+        </p>
+      </div>
+
+      <div class="cell">
+        <h3>Watch every test live</h3>
+        <p>See exactly what QAssist is doing while the test runs.</p>
+        <p class="art">
+          12:04:31<span class="ar">·</span>step 7 of 11<span class="ar">·</span>filling payment details
+        </p>
+      </div>
+
+      <div class="cell">
+        <h3>Get a clear test report</h3>
+        <p>Each run includes the result, completed steps, screenshots, and errors.</p>
+        <p class="art">
+          run-4821.pdf<span class="ar">·</span><span class="ok">passed</span><span class="ar">·</span>11 steps
+        </p>
+      </div>
+
+      <div class="cell">
+        <h3>Keep your tests organized</h3>
+        <p>Group tests by project, feature, or user journey.</p>
+        <p class="art">
+          Production<span class="ar">→</span>Checkout<span class="ar">→</span>6 tests
+        </p>
+      </div>
+
+      <div class="cell">
+        <h3>Connect it to your workflow</h3>
+        <p>Start tests from your app, deployment process, or other tools using the API.</p>
+        <p class="art">
+          POST /api/v1/runs<span class="ar">→</span><span class="ok">201</span>
+        </p>
+      </div>
+
+      <div class="cell">
+        <h3>Stay logged in between tests</h3>
+        <p>Save a login session and reuse it, so every test does not need to start from the login page.</p>
+        <p class="art">
+          session: acme-admin<span class="ar">·</span><span class="ok">ready</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

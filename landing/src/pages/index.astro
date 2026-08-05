@@ -1,0 +1,33 @@
+---
+import CallToAction from "@/components/CallToAction.astro";
+import Capabilities from "@/components/Capabilities.astro";
+import Footer from "@/components/Footer.astro";
+import Hero from "@/components/Hero.astro";
+import Monitoring from "@/components/Monitoring.astro";
+import Nav from "@/components/Nav.astro";
+import SelfHost from "@/components/SelfHost.astro";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base
+  title="QAssist — turn intent into automated browser tests"
+  description="Give it a URL and a goal in plain English. An AI agent drives a real Chromium, streams the session live, judges pass/fail and renders a PDF report. Self-hosted, AGPL-3.0."
+>
+  <Nav />
+  <Hero />
+  <Monitoring />
+  <Capabilities />
+  <SelfHost />
+  <CallToAction />
+  <Footer />
+</Base>
+
+<script>
+  /* Arms every `.section` on the page at once rather than each section arming
+     itself, because the delays are per-section reading order and a section
+     shouldn't have to know it is one. It was a component under React only
+     because running one function on load needed something to mount. */
+  import { initReveal } from "@/lib/effects/reveal";
+
+  initReveal();
+</script>

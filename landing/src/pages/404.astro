@@ -1,0 +1,33 @@
+---
+import Footer from "@/components/Footer.astro";
+import Nav from "@/components/Nav.astro";
+import Base from "@/layouts/Base.astro";
+import { DOCS, GITHUB } from "@/lib/links";
+
+/* Served by Traefik's `errors` middleware, which re-fetches this body from the
+   same nginx and keeps the 404 status — so it has to stand on its own at any
+   URL, and every link on it is absolute or rooted. It is the only page besides
+   the index, and it exists so a mistyped URL still has a way back. */
+---
+
+<Base
+  title="Page not found — QAssist"
+  description="That page does not exist on qassist.run."
+>
+  <Nav />
+  <section class="section" id="top">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h2>That page isn't here.</h2>
+      <p class="hero-lede">
+        The link may be out of date, or the address mistyped. The front page and the manual are both one click away.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/">Back to the front page</a>
+        <a class="btn btn-lg" href={DOCS}>Read the manual</a>
+        <a class="btn btn-lg" href={GITHUB}>GitHub</a>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Base>

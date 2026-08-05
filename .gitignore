@@ -4,8 +4,12 @@ dist/
 # because a pattern with a slash in it is — an unanchored `cache/` would sweep
 # up anything anyone ever names that.
 manual/.vitepress/cache/
-# The builder's publish stamp, if manual/publish.sh is ever run against a
-# working tree rather than the container's clone.
+# Astro's generated types and cache for landing/ (its dist/ is covered above).
+landing/.astro/
+# landing/scripts/check.py writes one per width it measures.
+landing/scripts/shot-*.png
+# The builder's publish stamp, if manual/publish.sh or landing/publish.sh is
+# ever run against a working tree rather than the container's clone.
 .publish-stamp
 .venv/
 .env

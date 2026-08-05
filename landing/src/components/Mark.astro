@@ -1,0 +1,46 @@
+---
+/* The wordmark, in the nav and again in the footer.
+
+   `public/qassist-mark-green-white.svg` verbatim — a check drawn white, with
+   its long ascending arm closed back to the start point in green, so the two
+   strokes together sit as a check and read as a triangle. Inline rather than
+   an <img> so it can't arrive a frame after the word it sits next to.
+
+   Draw order is load-bearing and is the source's: the green chord goes down
+   last. The two paths share the tip at (100,26), and whichever is painted
+   second owns that corner. Green second is what puts the accent on the point
+   the eye lands on.
+
+   The colours are the mark's own and do not answer to the page's palette: the
+   page spends its one pigment on "live" and keeps green for a passing verdict,
+   and neither claim is made by a logo sitting in the nav. A logo is not the
+   page speaking — it is the same mark on the app, the repo and the tab strip,
+   and repainting it per surface is how an identity stops being one. So #3DDC97
+   stays #3DDC97 here even though the page's own green is a softer one, and the
+   white stays #FFFFFF rather than dropping to `--fg`.
+
+   `word` drops the lettering and leaves the glyph. The nav takes it that way:
+   the name is already in the tab title, the hero headline and the URL, and the
+   bar is the one place on the page where the room it costs buys something —
+   the links move up beside the mark instead of floating in the middle. The
+   footer keeps the word, where the mark is the signature and has nothing else
+   next to it to be read against. The label goes to the accessible name in
+   both cases, so the link never announces itself as bare artwork. */
+type Props = { word?: boolean };
+
+const { word = true } = Astro.props;
+---
+
+<a class="mark" href="#top" aria-label={word ? undefined : "QAssist"}>
+  {/* Trimmed to the ink. The source is drawn on a 120-unit square with the
+      strokes spanning 26..100 across and 26..88 down, plus 4.5 of round cap
+      in every direction — so the ink actually runs 21.5..104.5 and
+      21.5..92.5, and the leftover is margin a favicon wants and an inline
+      mark does not. Untrimmed it sits visibly small against the word and
+      the `gap` reads as double. */}
+  <svg class="glyph" viewBox="21.5 21.5 83 71" aria-hidden="true">
+    <path d="M26 60 L52 88 L100 26" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M26 60 L100 26" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  {word && "QAssist"}
+</a>

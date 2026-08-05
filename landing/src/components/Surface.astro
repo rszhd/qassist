@@ -1,0 +1,30 @@
+---
+/* The floor the page is drawn on, at the two ends of the document. Decoration
+   with nothing to announce, so it is hidden from the accessibility tree
+   outright rather than left as an unlabelled canvas.
+
+   It renders to nothing until script runs, which is the right failure: the
+   page is a flat black fill without it and reads exactly as intended. */
+type Props = { seed: number; flip?: boolean; band?: number };
+
+const { seed, flip = false, band = 1 } = Astro.props;
+---
+
+{/* The options ride on the element rather than being closed over, because an
+    Astro <script> is hoisted and bundled once for the whole page: it runs after
+    both surfaces exist and can see neither one's props. So the markup carries
+    them and the script reads them back — which is also why the loop below is
+    over every surface rather than over this one. */}
+<canvas class="surface" aria-hidden="true" data-seed={seed} data-flip={String(flip)} data-band={band}></canvas>
+
+<script>
+  import { initTraces } from "@/lib/effects/traces";
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas.surface")) {
+    initTraces(canvas, {
+      seed: Number(canvas.dataset.seed),
+      flip: canvas.dataset.flip === "true",
+      band: Number(canvas.dataset.band),
+    });
+  }
+</script>
